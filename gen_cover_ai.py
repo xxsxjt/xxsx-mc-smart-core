@@ -2,7 +2,9 @@
 import urllib.request, json, os
 from PIL import Image
 
-KEY = "sk-jBP1D6Z4FFmEimaDKyqmQMjfZuXzxHqedgcCwGzYAxo4Rwp0"
+KEY = os.environ.get("AGNES_API_KEY")
+if not KEY:
+    raise SystemExit("Set the AGNES_API_KEY environment variable first.")
 OUT = "mod_cover_v1.png"
 
 prompt = (
